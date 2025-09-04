@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!--- Tailwind CSS & Daisy UI CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@2.18.0/dist/full.css" rel="stylesheet" type="text/css" />
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2/dist/tailwind.min.css" rel="stylesheet" type="text/css" />
+    <link href="https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css" rel="stylesheet" />
+
+    <!-- Favicon (reuses original asset) -->
+    <link rel="icon" type="image/svg+xml" href="../res/favicon.ico" />
+
+    <title>Todo List</title>
+</head>
+
+<body>
+    <div class="min-h-screen bg-base-200 flex items-center justify-center px-4">
+        <div class="w-full max-w-4xl app-card bg-base-300 rounded-2xl p-8 shadow-2xl">
+            <header class="mb-6 text-center">
+                <h1 class="text-4xl md:text-5xl font-extrabold tracking-wide title-gradient">ULTIMATE TODO LIST</h1>
+                <p class="opacity-70 mt-2">Stay organized, level up your productivity!</p>
+                <div class="alert-message mt-3"></div>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+                <input type="text" placeholder="Enter a new task..." class="input input-bordered w-full" />
+                <select class="select select-bordered w-full priority-select" aria-label="Priority">
+                    <option value="1">Medium Priority</option>
+                    <option value="0">Low Priority</option>
+                    <option value="2">High Priority</option>
+                </select>
+                <input type="date" class="input input-bordered w-full schedule-date" placeholder="dd-mm-yyyy" />
+            </div>
+
+            <div class="flex flex-wrap gap-3 items-center justify-center md:justify-start mb-6">
+                <button class="btn btn-primary add-task-button">
+                    <i class="bx bx-plus mr-1"></i> Add Task
+                </button>
+                <button class="btn btn-secondary clear-completed-btn">
+                    <i class="bx bx-x mr-1"></i> Clear Completed
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-center mb-5">
+                <div class="relative col-span-2">
+                    <input type="text" placeholder="Search tasks..." class="input input-bordered w-full pl-10 search-input" />
+                    <i class="bx bx-search absolute left-3 top-1/2 transform -translate-y-1/2 opacity-60"></i>
+                </div>
+                <div class="flex gap-3 items-center justify-between md:justify-end">
+                    <select class="select select-bordered sort-select" aria-label="Sort">
+                        <option value="none">No Sort</option>
+                        <option value="alpha">A → Z</option>
+                        <option value="date">By Due Date</option>
+                        <option value="priority">By Priority</option>
+                    </select>
+                    <button class="btn dark-mode-toggle">
+                        <i class="bx bx-sun mr-2"></i> Dark Mode
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex gap-3 justify-center md:justify-start mb-6 quick-filters">
+                <button class="btn btn-primary btn-outline rounded-full px-6" data-filter="all">All</button>
+                <button class="btn btn-primary btn-outline rounded-full px-6" data-filter="pending">Active</button>
+                <button class="btn btn-primary btn-outline rounded-full px-6" data-filter="completed">Completed</button>
+            </div>
+
+            <div class="table-container overflow-x-auto">
+                <table class="table table-zebra w-full">
+                    <thead>
+                        <tr>
+                            <th class="w-2/5">Task</th>
+                            <th class="w-1/5">Due Date</th>
+                            <th class="w-1/5">Status</th>
+                            <th class="w-1/5">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="todos-list-body"></tbody>
+                </table>
+            </div>
+
+            <!-- Optional: keep help modal hidden if needed; removed from primary UI -->
+            <div id="help-modal" class="modal hidden"></div>
+
+            <footer class="py-3 text-center opacity-80">
+                <p>
+                    Made by
+                    <a href="https://github.com/ashish07kumar" target="_blank" rel="noopener">
+                        <b>Ashish Kumar</b>
+                    </a>
+                </p>
+            </footer>
+
+            <div class="theme-switcher hidden"></div>
+
+            <script src="js/main.js"></script>
+</body>
+
+</html>

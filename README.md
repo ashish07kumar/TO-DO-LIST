@@ -4,6 +4,12 @@
 
 A clean, modern Todo app UI with priority, due dates, sorting, filtering, search highlighting, drag-and-drop reordering, and dark mode. Data persists in your browser via localStorage.
 
+## 🌐 Live Demo
+
+**👉 [View Live Demo](https://trackify-todolist.netlify.app/)**
+
+Experience the full functionality of the Ultimate Todo List with all features working in your browser!
+
 ## Quick start
 
 - Open `clean/index.html` in any modern browser. No build step required.
